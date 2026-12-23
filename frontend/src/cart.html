@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!--#head title="Your Cart – RPC Enterprises" desc="Review your selected services and send your booking request on WhatsApp."-->
+</head>
+<body data-page="cart">
+<!--#header active=""-->
+<main>
+<section class="page-head"><div class="wrap"><h1>Your cart</h1><p class="lead">Add your address and preferred time. We save your request and open it in WhatsApp.</p></div></section>
+<section class="section" style="padding-top:2rem"><div class="wrap">
+  <div class="empty" id="cartEmpty" hidden><p>Your cart is empty.</p><a class="btn btn-primary" href="/services.html">Browse services</a></div>
+  <div class="cart-layout" id="cartWrap" hidden>
+    <div class="panel"><div id="cartList"></div>
+      <div class="sum t"><span>Estimated total</span><span id="sumTotal"></span></div>
+      <p class="hint" id="sumNote" hidden>Some items are priced after inspection and are not in this total.</p>
+      <p class="hint">The final amount is confirmed by the technician. Pay after the work is complete.</p>
+      <a href="/services.html" class="btn btn-ghost btn-sm" style="margin-top:.8rem">Add more services</a></div>
+    <form class="panel sticky" id="checkout" novalidate>
+      <h2 style="font-size:1.3rem">Booking details</h2>
+      <div class="alert err" id="formErr" role="alert" hidden></div>
+      <div class="fg"><label for="name">Full name</label><input id="name" name="name" autocomplete="name" required minlength="2"></div>
+      <div class="fgrid">
+        <div class="fg"><label for="phone">Mobile number</label><input id="phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="10-digit number" required></div>
+        <div class="fg"><label for="pincode">Pincode</label><input id="pincode" name="pincode" inputmode="numeric" maxlength="6" autocomplete="postal-code"></div>
+      </div>
+      <div class="fg"><label for="address">Full address</label><textarea id="address" name="address" autocomplete="street-address" required minlength="8" placeholder="House no., building, street, landmark"></textarea></div>
+      <div class="fgrid">
+        <div class="fg"><label for="date">Preferred date</label><input id="date" name="date" type="date"></div>
+        <div class="fg"><label for="slot">Time slot</label><select id="slot" name="slot"><option value="">Any time</option><option>Morning (9–12)</option><option>Afternoon (12–4)</option><option>Evening (4–8)</option></select></div>
+      </div>
+      <div class="fg"><label for="email">Email <span class="muted">(optional)</span></label><input id="email" name="email" type="email" autocomplete="email"></div>
+      <div class="fg"><label for="notes">Problem or notes <span class="muted">(optional)</span></label><textarea id="notes" name="notes" style="min-height:80px" placeholder="e.g. not cooling, water leaking, makes noise"></textarea></div>
+      <button class="btn btn-wa btn-block" id="sendBtn" type="submit"><svg><use href="#i-wa"/></svg>Send booking on WhatsApp</button>
+      <p class="hint center">No payment now. No account needed.</p>
+    </form>
+  </div>
+</div></section>
+</main>
+<!--#footer-->
+<script src="/assets/js/pages.js"></script>
+</body>
+</html>
